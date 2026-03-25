@@ -15,13 +15,30 @@ async function uploadFile(file) {
     return data.Location;
 }
 
-async function deleteFileByUrl(fileUrl) {
-    if (!fileUrl) return;
-
+function extractS3KeyFromUrl(imageUrl) {
     try {
-        const url = new URL(fileUrl);
-        const key = decodeURIComponent(url.pathname.replace(/^\/+/, '')); // remove leading "/"
-        if (!key) return;
+        const url = new URL(imageUrl);
+        let key = decodeURIComponent(url.pathname.replace(/^\/+/, ""));
+        const bucketName = process.env.S3_BUCKET_NAME;
+        const bucketPrefix = `${bucketName}/`;
+
+        if (key.startsWith(bucketPrefix)) {
+            key = key.substring(bucketPrefix.length);
+        }
+
+        return key;
+    } catch (error) {
+        return "";
+    }
+}
+
+async function deleteFileByUrl(fileUrl) {
+    try {
+        const key = extractS3KeyFromUrl(fileUrl);
+
+        if (!key) {
+            return;
+        }
 
         await s3.deleteObject({
             Bucket: process.env.S3_BUCKET_NAME,
