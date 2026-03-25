@@ -1,0 +1,87 @@
+<div style="font-family: Arial, sans-serif; background: #f4f7fb; margin: 0; padding: 20px;">
+    <div
+        style="max-width: 650px; margin: 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); padding: 20px;">
+        <h2 style="margin-top:0;">
+            <%= item && item.ticketId ? 'Sửa vé' : 'Thêm vé mới' %>
+        </h2>
+
+        <% const errs = typeof errors !== 'undefined' ? errors : {}; %>
+        <% if (errs.general) { %>
+            <div style="color:#dc2626; margin-bottom:12px; font-size:14px;"><%= errs.general %></div>
+        <% } %>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>
+                    Event
+                    <% if (errs.eventName) { %><span style="color:#dc2626; font-size:13px;"> - <%= errs.eventName %></span><% } %>
+                </label>
+                <input name="eventName" placeholder="Event" value="<%= (item && item.eventName) || '' %>" required
+                    style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;" />
+            </div>
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>
+                    Holder
+                    <% if (errs.holderName) { %><span style="color:#dc2626; font-size:13px;"> - <%= errs.holderName %></span><% } %>
+                </label>
+                <input name="holderName" placeholder="Holder" value="<%= (item && item.holderName) || '' %>" required
+                    style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;" />
+            </div>
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>
+                    Quantity
+                    <% if (errs.quantity) { %><span style="color:#dc2626; font-size:13px;"> - <%= errs.quantity %></span><% } %>
+                </label>
+                <input type="number" name="quantity" value="<%= (item && item.quantity) || '' %>" required
+                    style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;" />
+            </div>
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>
+                    Price Per Ticket
+                    <% if (errs.pricePerTicket) { %><span style="color:#dc2626; font-size:13px;"> - <%= errs.pricePerTicket %></span><% } %>
+                </label>
+                <input type="number" name="pricePerTicket" value="<%= (item && item.pricePerTicket) || '' %>" required
+                    style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;" />
+            </div>
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>Category</label>
+                <select name="category" style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;">
+                    <option value="Standard" <%=item && item.category==='Standard' ?'selected':'' %>>Standard</option>
+                    <option value="VIP" <%=item && item.category==='VIP' ?'selected':'' %>>VIP</option>
+                    <option value="VVIP" <%=item && item.category==='VVIP' ?'selected':'' %>>VVIP</option>
+                </select>
+            </div>
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>
+                    Event Date
+                    <% if (errs.eventDate) { %><span style="color:#dc2626; font-size:13px;"> - <%= errs.eventDate %></span><% } %>
+                </label>
+                <input type="date" name="eventDate" value="<%= (item && item.eventDate) || '' %>" required
+                    style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;" />
+            </div>
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>Status</label>
+                <select name="status" style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;">
+                    <option value="Upcoming" <%=item && item.status==='Upcoming' ?'selected':'' %>>Upcoming</option>
+                    <option value="Sold" <%=item && item.status==='Sold' ?'selected':'' %>>Sold</option>
+                    <option value="Cancelled" <%=item && item.status==='Cancelled' ?'selected':'' %>>Cancelled</option>
+                </select>
+            </div>
+            <div style="display:flex; flex-direction:column; margin-bottom:12px;">
+                <label>Image</label>
+                <input type="file" name="image" style="padding: 8px 10px; border:1px solid #ccc;border-radius:6px;" />
+                <% if (item && item.imageUrl) { %>
+                    <img src="<%= item.imageUrl %>" alt="preview"
+                        style="max-width:100%; margin-top:8px; border-radius:6px;" />
+                    <% } %>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+                <button type="submit"
+                    style="background:#3b82f6; color:#fff; border:none; border-radius:6px; padding:8px 14px; cursor:pointer;">Lưu</button>
+                <a href="/"
+                    style="background:#3b82f6; color:#fff; text-decoration:none; padding:8px 14px; border-radius:6px;">Quay
+                    lại</a>
+            </div>
+        </form>
+    </div>
+</div>

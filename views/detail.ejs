@@ -1,0 +1,15 @@
+<div style="font-family: Arial, sans-serif; background: #f4f7fb; margin:0; padding:20px;">
+  <div style="max-width:720px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 12px 24px rgba(0,0,0,0.08); padding:20px;">
+    <h2 style="margin-top:0; margin-bottom:14px;">Chi tiết vé</h2>
+    <div style="margin-bottom:10px;"><label style="font-weight:600; color:#475569;">Event:</label> <span style="color:#0f172a;"><%= item.eventName %></span></div>
+    <div style="margin-bottom:10px;"><label style="font-weight:600; color:#475569;">Holder:</label> <span style="color:#0f172a;"><%= item.holderName %></span></div>
+    <div style="margin-bottom:10px;"><label style="font-weight:600; color:#475569;">Total:</label> <span style="color:#0f172a;"><%= item.totalAmount %></span></div>
+    <div style="margin-bottom:10px;"><label style="font-weight:600; color:#475569;">Final:</label> <span style="color:#0f172a;"><%= item.finalAmount %></span></div>
+    <div style="margin-bottom:10px;"><label style="font-weight:600; color:#475569;">Status:</label> <span style="color:#0f172a;"><%= item.status %></span></div>
+    <div style="margin-bottom:10px;"><label style="font-weight:600; color:#475569;">Label:</label> <span style="color:#0f172a;"><%= item.label %></span></div>
+    <% if (item.imageUrl) { %>
+      <img src="<%= item.imageUrl %>" alt="Ticket image" style="margin-top:14px; border-radius:8px; max-width:100%; height:auto; border:1px solid #e2e8f0;" />
+    <% } %>
+    <a href="/" style="display:inline-block; margin-top:12px; background:#3b82f6; color:#fff; text-decoration:none; padding:8px 14px; border-radius:6px;">Quay về</a>
+  </div>
+</div>

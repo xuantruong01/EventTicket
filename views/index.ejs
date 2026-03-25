@@ -1,0 +1,60 @@
+<div style="font-family: Arial, sans-serif; background: #f4f7fb; color: #333; margin: 0; padding:20px;">
+    <div
+        style="max-width:960px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 12px 24px rgba(0,0,0,0.08); padding:20px;">
+        <h2 style="margin-top:0;">Danh sách vé</h2>
+        <form method="GET" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;">
+            <input name="keyword" placeholder="Search..." value="<%= keyword || '' %>"
+                style="padding:8px 10px; border:1px solid #ccc; border-radius:6px;" />
+            <select name="status" style="padding:8px 10px; border:1px solid #ccc; border-radius:6px;">
+                <option value="" <%=!status ? 'selected' : '' %>>All</option>
+                <option value="Upcoming" <%=status==='Upcoming' ? 'selected' : '' %>>Upcoming</option>
+                <option value="Sold" <%=status==='Sold' ? 'selected' : '' %>>Sold</option>
+                <option value="Cancelled" <%=status==='Cancelled' ? 'selected' : '' %>>Cancelled</option>
+            </select>
+            <button type="submit"
+                style="background:#3b82f6; color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer;">Tìm</button>
+            <a href="/add"
+                style="background:#64748b; color:#fff; text-decoration:none; padding:8px 14px; border-radius:6px;">+
+                Thêm</a>
+        </form>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+                <tr>
+                    <th style="padding:10px; border:1px solid #dee2e6; background:#e2e8f0; text-align:left;">Event</th>
+                    <th style="padding:10px; border:1px solid #dee2e6; text-align:left;">Holder</th>
+                    <th style="padding:10px; border:1px solid #dee2e6; text-align:left;">Final</th>
+                    <th style="padding:10px; border:1px solid #dee2e6; text-align:left;">Status</th>
+                    <th style="padding:10px; border:1px solid #dee2e6; text-align:left;">Label</th>
+                    <th style="padding:10px; border:1px solid #dee2e6; text-align:left;">Action</th>
+                </tr>
+                <% items.forEach(i=> { %>
+                    <tr>
+                        <td style="padding:10px; border:1px solid #dee2e6;">
+                            <%= i.eventName %>
+                        </td>
+                        <td style="padding:10px; border:1px solid #dee2e6;">
+                            <%= i.holderName %>
+                        </td>
+                        <td style="padding:10px; border:1px solid #dee2e6;">
+                            <%= i.finalAmount %>
+                        </td>
+                        <td style="padding:10px; border:1px solid #dee2e6;">
+                            <%= i.status %>
+                        </td>
+                        <td style="padding:10px; border:1px solid #dee2e6;">
+                            <%= i.label %>
+                        </td>
+                        <td style="padding:10px; border:1px solid #dee2e6;">
+                            <a href="/detail/<%= i.ticketId %>"
+                                style="color:#1d4ed8; text-decoration:none; margin-right:8px;">View</a>
+                            <a href="/edit/<%= i.ticketId %>"
+                                style="color:#1d4ed8; text-decoration:none; margin-right:8px;">Edit</a>
+                            <a href="/delete/<%= i.ticketId %>" style="color:#1d4ed8; text-decoration:none;">Delete</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </table>
+        </div>
+    </div>
+</div>
