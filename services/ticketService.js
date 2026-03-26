@@ -1,11 +1,11 @@
 const AWS = require("../config/aws")
-const {v4: uuidv4} = require('uuid')
+const { v4: uuidv4 } = require('uuid')
 
 const dynamo = new AWS.DynamoDB.DocumentClient();
-const TABLE = 'EventTickets'
+const TABLE = 'EventTicket'
 
 exports.getAll = async () => {
-    const data = await dynamo.scan({TableName: TABLE}).promise();
+    const data = await dynamo.scan({ TableName: TABLE }).promise();
     return data.Items || []
 }
 
@@ -22,7 +22,7 @@ exports.create = async (item) => {
 exports.getById = async (id) => {
     const data = await dynamo.get({
         TableName: TABLE,
-        Key: {ticketId: id}
+        Key: { ticketId: id }
     }).promise()
     return data.Item
 }
@@ -38,6 +38,6 @@ exports.update = async (id, item) => {
 exports.delete = async (id) => {
     await dynamo.delete({
         TableName: TABLE,
-        Key: {ticketId: id}
+        Key: { ticketId: id }
     }).promise()
 }

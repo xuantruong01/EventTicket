@@ -45,7 +45,6 @@ async function deleteFileByUrl(fileUrl) {
             Key: key,
         }).promise();
     } catch (err) {
-        // optional: log only, do not break main flow
         console.error('Delete S3 file error:', err.message || err);
     }
 }
@@ -172,7 +171,6 @@ exports.showEdit = async (req, res) => {
 exports.delete = async (req, res) => {
     const old = await service.getById(req.params.id)
 
-    // xóa ảnh trên S3 trước khi xóa bản ghi
     if (old && old.imageUrl) {
         await deleteFileByUrl(old.imageUrl);
     }

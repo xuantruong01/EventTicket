@@ -56,5 +56,35 @@
                     <% }) %>
             </table>
         </div>
+
+        <h3 style="margin:24px 0 12px;">Card view</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;">
+            <% items.forEach(i=> { %>
+                <a href="/detail/<%= i.ticketId %>"
+                    style="display:block; text-decoration:none; color:inherit; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; box-shadow:0 6px 14px rgba(0,0,0,0.05);">
+                    <% if (i.imageUrl) { %>
+                        <div style="margin:-14px -14px 12px; border-bottom:1px solid #e2e8f0;">
+                            <img src="<%= i.imageUrl %>" alt="ticket image"
+                                style="width:100%; height:160px; object-fit:cover; border-radius:10px 10px 0 0; display:block;" />
+                        </div>
+                        <% } %>
+                            <div style="font-weight:700; color:#0f172a; margin-bottom:8px;">
+                                <%= i.eventName %>
+                            </div>
+                            <div style="font-size:14px; margin-bottom:4px;"><strong>Holder:</strong>
+                                <%= i.holderName %>
+                            </div>
+                            <div style="font-size:14px; margin-bottom:4px;"><strong>Final:</strong>
+                                <%= i.finalAmount %>
+                            </div>
+                            <div style="font-size:14px; margin-bottom:4px;"><strong>Status:</strong>
+                                <%= i.status %>
+                            </div>
+                            <div style="font-size:14px;"><strong>Label:</strong>
+                                <%= i.label %>
+                            </div>
+                </a>
+                <% }) %>
+        </div>
     </div>
 </div>
